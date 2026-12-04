@@ -1,0 +1,107 @@
+/* scoped styles for the contact page (generated from contact.html) */
+.pg-contact .bento {
+      display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(200px, auto); gap: 14px;
+    }
+.pg-contact .bc {
+      position: relative; overflow: hidden; isolation: isolate;
+      border-radius: 26px; padding: 24px; display: flex; flex-direction: column;
+      background: #fff; color: var(--ink-text);
+      transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s;
+    }
+.pg-contact .bc.reveal.visible:hover, .pg-contact a.bc:hover { transform: translateY(-6px); box-shadow: 0 30px 70px rgba(90,40,10,.14); }
+.pg-contact .bc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: auto; }
+.pg-contact .bc-ico {
+      width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem;
+      background: rgba(255,106,26,.12); color: var(--ember-2);
+    }
+.pg-contact .bc-arrow {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid var(--line); transition: all .35s;
+    }
+.pg-contact a.bc:hover .bc-arrow { background: var(--ink-text); border-color: var(--ink-text); color: #fff; transform: rotate(45deg); }
+.pg-contact .bc-k { font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); margin: 26px 0 6px; }
+.pg-contact .bc-v { font-size: 1.3rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; word-break: break-word; }
+.pg-contact .bc-v .serif { color: var(--ember-2); }
+.pg-contact .bc-email {
+      grid-column: span 2; grid-row: span 2; color: #fff; padding: 32px;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 10%, #ffa94d 0%, transparent 60%),
+        linear-gradient(140deg, #c2410c 0%, #f76707 50%, #9a2f08 100%);
+    }
+.pg-contact .bc-email .bc-ico { background: #fff; color: var(--ember-2); }
+.pg-contact .bc-email .bc-arrow { border-color: rgba(255,255,255,.5); }
+.pg-contact .bc-email:hover .bc-arrow { background: #fff !important; color: var(--ember-2) !important; }
+.pg-contact .bc-email .bc-k { color: rgba(255,255,255,.75); }
+.pg-contact .bc-email .bc-v { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 3.1vw, 2.9rem); letter-spacing: 0; line-height: 1.05; }
+.pg-contact .bc-email-big {
+      position: absolute; z-index: -1; right: -20px; bottom: -40px; font-family: var(--display); font-size: 15rem; line-height: 1;
+      color: rgba(255,255,255,.08); pointer-events: none;
+    }
+.pg-contact .bc-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.pg-contact .copy-btn {
+      display: inline-flex; align-items: center; gap: 8px; font-family: var(--ui); font-weight: 600; font-size: .84rem;
+      padding: 12px 18px; border-radius: 100px; border: 1.5px solid rgba(255,255,255,.7); background: transparent; color: #fff; cursor: pointer; transition: all .25s;
+    }
+.pg-contact .copy-btn:hover { background: #fff; color: var(--ember-2); }
+.pg-contact .mail-btn { background: #fff; color: var(--ember-2); border-color: #fff; text-decoration: none; }
+.pg-contact .mail-btn:hover { background: var(--ink-text); color: #fff; border-color: var(--ink-text); }
+.pg-contact .bc-wa { grid-column: span 2; background: var(--ink-text); color: #fff; }
+.pg-contact .bc-wa .bc-ico { background: #25d366; color: #fff; }
+.pg-contact .bc-wa .bc-arrow { border-color: rgba(255,255,255,.2); }
+.pg-contact a.bc-wa:hover .bc-arrow { background: #25d366; border-color: #25d366; }
+.pg-contact .bc-wa .bc-k { color: rgba(255,255,255,.5); }
+.pg-contact .bc-wa::after {
+      content: ''; position: absolute; z-index: -1; right: -80px; bottom: -120px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,211,102,.25), transparent 65%);
+    }
+.pg-contact .bc-loc {
+      grid-column: span 2; background: var(--paper-2);
+      background-image: radial-gradient(rgba(27,18,14,.13) 1.2px, transparent 1.4px); background-size: 16px 16px;
+    }
+.pg-contact .bc-loc .bc-ico { background: var(--ink-text); color: #fff; }
+.pg-contact .loc-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.pg-contact .loc-time { font-family: var(--display); font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; }
+.pg-contact .loc-time small { display: block; font-family: var(--ui); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); margin-top: 6px; }
+.pg-contact .map-pin { position: absolute; right: 34%; top: 34px; }
+.pg-contact .map-pin .pulse { width: 12px; height: 12px; }
+.pg-contact .bc-status { background: #fff; }
+.pg-contact .status-pill { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600; color: #2f9e44; background: rgba(47,158,68,.1); padding: 7px 12px; border-radius: 100px; }
+.pg-contact .status-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2f9e44; }
+.pg-contact .copy-toast {
+      position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 30px); opacity: 0; z-index: 400;
+      background: var(--ink-text); color: #fff; padding: 12px 20px; border-radius: 100px; font-size: .86rem; font-weight: 500;
+      transition: all .4s cubic-bezier(.16,1,.3,1); pointer-events: none;
+    }
+.pg-contact .copy-toast.show { transform: translate(-50%, 0); opacity: 1; }
+.pg-contact .next-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 20px; color: var(--ink-text); align-items: stretch; }
+.pg-contact .ns-col { position: relative; display: flex; }
+.pg-contact .ns { background: #fff; border-radius: 24px; padding: 34px 28px 30px; width: 100%; --cx-inset: 26px; }
+.pg-contact .ns-node { position: absolute !important; top: -8px; left: 28px; z-index: 3; }
+.pg-contact .ns-n { font-family: var(--display); font-size: 2.8rem; line-height: 1; color: #d8c9bd; margin-bottom: 18px; transition: color .5s; }
+.pg-contact .ns-col:has(.reached) .ns-n { color: var(--ember-2); }
+.pg-contact .ns h3 { font-size: 1.3rem; font-weight: 500; letter-spacing: -.02em; margin-bottom: 8px; padding-right: 50px; }
+.pg-contact .ns p { font-size: .92rem; color: var(--ink-muted); line-height: 1.6; }
+.pg-contact .bc.cx-card { --cx-inset: 24px; }
+.pg-contact .cx-phone { --cx: var(--ember); }
+.pg-contact .cx-gh { --cx: var(--ink-text); }
+.pg-contact .cx-wa { --cx: #25d366; }
+.pg-contact .cx-ig { --cx: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
+.pg-contact .bc .cx-ico { width: 44px; height: 44px; }
+.pg-contact .bc.cx-card .bc-top { min-height: 52px; }
+@media (hover: hover) {
+.pg-contact .bc.cx-card:hover .bc-k, .pg-contact .bc.cx-card:hover .bc-v, .pg-contact .bc.cx-card:hover .serif { color: #fff !important; }
+.pg-contact .bc.cx-card:hover .bc-ico { background: #fff; color: var(--ink-text); }
+.pg-contact .bc.cx-card .bc-k, .pg-contact .bc.cx-card .bc-v, .pg-contact .bc.cx-card .bc-ico { transition: color .35s, background .35s; }
+}
+@media (max-width: 1000px) {
+.pg-contact .bento { grid-template-columns: 1fr 1fr; }
+.pg-contact .bc-email, .pg-contact .bc-wa, .pg-contact .bc-loc { grid-column: span 2; }
+.pg-contact .bc-email { grid-row: span 1; min-height: 300px; }
+}
+@media (max-width: 600px) {
+.pg-contact .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+.pg-contact .bc, .pg-contact .bc-email, .pg-contact .bc-wa, .pg-contact .bc-loc { grid-column: auto; min-height: 180px; }
+.pg-contact .bc-email { padding: 26px 22px; }
+.pg-contact .next-steps { grid-template-columns: 1fr; padding-left: 26px; }
+.pg-contact .ns-node { left: -34px; top: 44px; }
+}

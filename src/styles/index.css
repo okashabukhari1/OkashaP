@@ -1,0 +1,37 @@
+/* Tailwind without preflight: the site keeps its own reset (shared.css, in the base layer,
+   so Tailwind utilities used by the footer still win over it). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./shared.css" layer(base);
+@import "./glass.css";
+
+@theme {
+  --color-background: #f7f1eb;
+  --color-foreground: #1b120e;
+  --color-muted-foreground: #6d5d55;
+  --color-primary: #ff6a1a;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  footer ul { list-style: none; }
+  summary { list-style: none; }
+}
+
+/* the footer sits on the dark ember frame */
+.footer-ember {
+  --color-background: #140a07;
+  --color-foreground: #f7f1eb;
+  --color-muted-foreground: #b9a79c;
+  --color-primary: #ff6a1a;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+/* nothing on a page may push it wider than the screen (clip keeps sticky elements working) */
+:is(.pg-home, .pg-about, .pg-skills, .pg-contact, .pg-projects, .pg-details) { overflow-x: clip; }
+
+/* the home hero's white panel used to hold its own nav; leave room for the fixed header now */
+@media (min-width: 901px) {
+  .pg-home .hero-panel { padding-top: 84px; }
+}
