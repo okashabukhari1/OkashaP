@@ -2,6 +2,7 @@
    Each init function takes the page's root element and returns a cleanup,
    so they can run inside a React effect and undo themselves on route change. */
 import data from '../data/projects.json'
+import { introDone } from './intro'
 
 type Cleanup = () => void
 
@@ -12,13 +13,19 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* ── reveal on scroll ──────────────────────────────────────────────── */
 export function initReveal(root: HTMLElement): Cleanup {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target) }
-    })
-  }, { threshold: .1, rootMargin: '0px 0px -40px 0px' })
-  root.querySelectorAll('.reveal, .fade-in').forEach(el => io.observe(el))
-  return () => io.disconnect()
+  let io: IntersectionObserver | null = null
+  let dead = false
+  // wait for the intro loader to lift, so the first reveals are actually seen
+  introDone().then(() => {
+    if (dead) return
+    const obs = io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) }
+      })
+    }, { threshold: .1, rootMargin: '0px 0px -40px 0px' })
+    root.querySelectorAll('.reveal, .fade-in').forEach(el => obs.observe(el))
+  })
+  return () => { dead = true; io?.disconnect() }
 }
 
 /* ── counters (data-count, data-count-source = live projects) ─────── */

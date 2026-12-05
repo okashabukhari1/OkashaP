@@ -1,0 +1,4 @@
+/* Loaded only when JavaScript is off: hide the intro loader and let the page animate. */
+.site-loader, .page-curtain { display: none !important; }
+.site-loader ~ *, .site-loader ~ * * { animation-play-state: running !important; }
+.reveal { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }

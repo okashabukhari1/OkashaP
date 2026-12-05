@@ -4,6 +4,9 @@ import SiteHeader from './components/SiteHeader'
 import Cursor from './components/Cursor'
 import TornFooter from './components/TornFooter'
 import SeoManager from './seo/SeoManager'
+import SiteLoader from './components/SiteLoader'
+import PageTransition from './components/PageTransition'
+import { initMagnetic } from './lib/magnetic'
 
 /** Scroll to the top on a new page, or to the #hash when there is one. */
 function ScrollManager() {
@@ -19,11 +22,16 @@ function ScrollManager() {
 }
 
 export default function App() {
+  useEffect(() => initMagnetic(), [])
   return (
     <>
       <ScrollManager />
       <SeoManager />
       <Cursor />
+      {/* the loader must stay before the page: its CSS pauses the entrances of what follows it */}
+      <SiteLoader />
+      <PageTransition />
+      <div className="scroll-progress" aria-hidden="true" />
       <SiteHeader />
       <Outlet />
       <TornFooter />

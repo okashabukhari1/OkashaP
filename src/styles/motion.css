@@ -1,0 +1,184 @@
+/* ══ MOTION LAYER ════════════════════════════════════════════════════
+   Intro loader, page-transition curtain, header entrance, scroll progress
+   and richer scroll reveals. Everything here is skipped for people who
+   ask their system for reduced motion.                                   */
+:root {
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.76, 0, .24, 1);
+  --loader-bg: #140705;
+  --loader-ink: #fff3ea;
+}
+
+/* ── Intro loader ─────────────────────────────────────────────────── */
+@property --sl-n { syntax: '<integer>'; inherits: false; initial-value: 0; }
+
+.site-loader { position: fixed; inset: 0; z-index: 10000; color: var(--loader-ink); }
+.site-loader[data-reveal] { pointer-events: none; }
+.site-loader[data-done] { visibility: hidden; }
+.sl-layer { position: absolute; inset: 0; will-change: translate; }
+.sl-ember { background: var(--ember-2); }
+.sl-panel {
+  overflow: hidden; display: grid; grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 3.2vw, 44px); font-family: var(--ui);
+  background:
+    radial-gradient(ellipse 70% 48% at 50% 118%, rgba(255, 106, 26, .32), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 12% -6%, rgba(255, 106, 26, .12), transparent 70%),
+    var(--loader-bg);
+}
+.sl-panel::after { /* film grain, same recipe as the hero */
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.sl-top, .sl-role {
+  font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255, 243, 234, .58); line-height: 1.8;
+}
+.sl-top { display: flex; justify-content: space-between; gap: 20px; animation: slFade .9s .1s var(--ease-expo) both; }
+.sl-center { align-self: center; justify-self: center; display: grid; justify-items: center; gap: clamp(10px, 1.6vw, 20px); }
+.sl-name {
+  display: flex; overflow: hidden; padding: 0 .04em .04em;
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(4.6rem, 19vw, 17rem); line-height: .84; letter-spacing: -.005em;
+}
+.sl-name span { display: inline-block; translate: 0 108%; animation: slRise 1.1s var(--ease-expo) forwards; animation-delay: calc(.18s + var(--i) * .06s); }
+.sl-name .sl-dot { color: var(--ember); }
+.sl-roll {
+  height: 1.3em; overflow: hidden; text-align: center;
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2.3vw, 2rem);
+  color: rgba(255, 243, 234, .82); animation: slFade .8s .5s var(--ease-expo) both;
+}
+.sl-roll-track { display: flex; flex-direction: column; animation: slRoll 1.9s var(--ease-io) .35s both; }
+.sl-roll-track span { display: block; height: 1.3em; line-height: 1.3em; white-space: nowrap; }
+.sl-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; position: relative; z-index: 1; }
+.sl-role { animation: slFade .9s .2s var(--ease-expo) both; }
+.sl-num {
+  display: flex; align-items: flex-start; overflow: hidden;
+  font-family: var(--display); font-size: clamp(4rem, 11vw, 9.5rem); line-height: .82;
+}
+.sl-count {
+  display: inline-block; min-width: 2.1ch; text-align: right; font-variant-numeric: tabular-nums;
+  counter-reset: sln var(--sl-n); animation: slCount 1.8s cubic-bezier(.65, .05, .36, 1) .2s forwards;
+}
+.sl-count::before { content: counter(sln, decimal-leading-zero); }
+.sl-pct { font-size: .3em; margin: .2em 0 0 .14em; color: var(--ember); }
+.sl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 243, 234, .08); }
+.sl-bar i {
+  display: block; height: 100%; transform-origin: 0 50%; scale: 0 1;
+  background: linear-gradient(90deg, var(--ember-2), var(--ember), #ffb066);
+  box-shadow: 0 0 14px rgba(255, 106, 26, .8);
+  animation: slBar 1.8s cubic-bezier(.65, .05, .36, 1) .2s forwards;
+}
+
+/* leaving: content slides out, then the panel lifts off with a curved edge, ember layer trailing */
+.site-loader[data-leave] .sl-name span { animation: slOut .75s var(--ease-io) both; animation-delay: calc(var(--i) * .035s); }
+.site-loader[data-leave] :is(.sl-top, .sl-roll, .sl-foot, .sl-bar) { animation: slFadeOut .45s ease both; }
+.site-loader[data-leave] .sl-panel { animation: slLift 1s var(--ease-io) .3s both; }
+.site-loader[data-leave] .sl-ember { animation: slLift 1s var(--ease-io) .42s both; }
+
+@keyframes slRise { to { translate: 0 0; } }
+@keyframes slOut { from { translate: 0 0; } to { translate: 0 -108%; } }
+@keyframes slFade { from { opacity: 0; translate: 0 12px; } }
+@keyframes slFadeOut { to { opacity: 0; translate: 0 -14px; } }
+@keyframes slCount { to { --sl-n: 100; } }
+@keyframes slBar { to { scale: 1 1; } }
+@keyframes slRoll {
+  0%, 24% { translate: 0 0; }
+  36%, 60% { translate: 0 -1.3em; }
+  72%, 100% { translate: 0 -2.6em; }
+}
+@keyframes slLift {
+  0% { translate: 0 0; border-radius: 0; }
+  55% { border-radius: 0 0 50% 50% / 0 0 16vh 16vh; }
+  100% { translate: 0 -112%; border-radius: 0 0 50% 50% / 0 0 6vh 6vh; }
+}
+
+/* page entrances (hero letters, panels, header…) wait behind the loader */
+@media (prefers-reduced-motion: no-preference) {
+  .site-loader:not([data-reveal]) ~ *, .site-loader:not([data-reveal]) ~ * * { animation-play-state: paused !important; }
+}
+
+/* ── Page-transition curtain ──────────────────────────────────────── */
+.page-curtain { position: fixed; inset: 0; z-index: 9500; pointer-events: none; visibility: hidden; }
+.page-curtain:is([data-phase="cover"], [data-phase="reveal"]) { visibility: visible; }
+.page-curtain[data-phase="cover"] { pointer-events: auto; }
+.pt-layer { position: absolute; inset: 0; translate: 0 100%; will-change: translate; }
+.pt-ember { background: var(--ember-2); }
+.pt-dark {
+  display: grid; place-items: center; color: var(--loader-ink);
+  background: radial-gradient(ellipse 70% 50% at 50% 115%, rgba(255, 106, 26, .3), transparent 70%), var(--loader-bg);
+}
+.pt-label {
+  display: block; overflow: hidden; padding: 0 .1em .05em; max-width: 92vw; text-align: center;
+  font-family: var(--display); text-transform: uppercase; line-height: .9;
+  font-size: clamp(3.2rem, 11vw, 9rem);
+}
+.pt-label span { display: block; translate: 0 110%; }
+[data-phase="cover"] .pt-ember { animation: ptIn .62s var(--ease-io) both; }
+[data-phase="cover"] .pt-dark { animation: ptIn .62s var(--ease-io) .09s both; }
+[data-phase="cover"] .pt-label span { animation: slRise .7s var(--ease-expo) .38s both; }
+[data-phase="reveal"] .pt-dark { animation: ptOut .8s var(--ease-io) .05s both; }
+[data-phase="reveal"] .pt-ember { animation: ptOut .8s var(--ease-io) .14s both; }
+[data-phase="reveal"] .pt-label span { animation: slOut .5s var(--ease-io) both; }
+@keyframes ptIn {
+  from { translate: 0 100%; border-radius: 50% 50% 0 0 / 14vh 14vh 0 0; }
+  to { translate: 0 0; border-radius: 0; }
+}
+@keyframes ptOut {
+  from { translate: 0 0; border-radius: 0; }
+  to { translate: 0 -100%; border-radius: 0 0 50% 50% / 0 0 14vh 14vh; }
+}
+
+/* ── Header drops in after the intro ──────────────────────────────────
+   Fill "backwards" only: an opacity animation still applied after it ends (fill both/forwards)
+   makes the header a backdrop root, and the liquid glass inside it stops blurring the page. */
+.site-header { animation: shIn 1.1s var(--ease-expo) .2s backwards; }
+@keyframes shIn { from { translate: 0 -160%; opacity: 0; } }
+
+/* ── Scroll progress line (scroll-driven, no JS) ──────────────────── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9000; pointer-events: none;
+  transform-origin: 0 50%; scale: 0 1;
+  background: linear-gradient(90deg, var(--ember-2), var(--ember), #ffb066);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: spGrow linear both; animation-timeline: scroll(root block); }
+}
+@keyframes spGrow { to { scale: 1 1; } }
+@keyframes maskUp {
+  from { clip-path: inset(-.5em -1em 100% -1em); translate: 0 .45em; }
+  to { clip-path: inset(-.5em -1em -.5em -1em); translate: 0 0; }
+}
+
+/* ── Richer scroll reveals ────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* longhands only, so the .rd1–.rd5 stagger delays still apply */
+  .reveal {
+    filter: blur(8px);
+    transition-property: opacity, transform, filter, clip-path;
+    transition-duration: 1s;
+    transition-timing-function: var(--ease-expo);
+  }
+  .reveal.visible { filter: none; }
+
+  /* big headings wipe up from behind a mask. The mask runs as an animation only once the
+     heading is .visible: a clip-path on the waiting heading would hide its whole box, and
+     the IntersectionObserver would then never see it come on screen. */
+  :is(.h-display, .pd-h, .cta-word).reveal { filter: none; transform: none; transition-duration: 0s; }
+  :is(.h-display, .pd-h, .cta-word).reveal.visible { animation: maskUp 1.15s cubic-bezier(.77, 0, .18, 1) both; }
+  :is(.h-display, .pd-h, .cta-word).reveal.visible.rd1 { animation-delay: .08s; }
+  :is(.h-display, .pd-h, .cta-word).reveal.visible.rd2 { animation-delay: .16s; }
+  :is(.h-display, .pd-h, .cta-word).reveal.visible.rd3 { animation-delay: .24s; }
+
+  /* eyebrows slide in from the left */
+  .eyebrow.reveal { transform: translateX(-28px); filter: none; }
+  .eyebrow.reveal.visible { transform: none; }
+
+  /* images inside revealed blocks settle from a slight zoom */
+  .reveal :is(.pc-media, .pd-mcard) img { scale: 1.12; transition: scale 1.6s var(--ease-expo); }
+  .reveal.visible :is(.pc-media, .pd-mcard) img { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader, .page-curtain, .scroll-progress { display: none; }
+  .site-header { animation: none; }
+}

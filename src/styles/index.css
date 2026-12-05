@@ -5,6 +5,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./shared.css" layer(base);
 @import "./glass.css";
+@import "./motion.css";
 
 @theme {
   --color-background: #f7f1eb;
