@@ -1,0 +1,18 @@
+{
+  // Cloudflare deploy config. Its presence stops Wrangler's auto-config, which rewrites
+  // vite.config.ts for a Worker and breaks the SSR prerender step in `npm run build`.
+  // This is a static site: Cloudflare only serves the prerendered files in dist/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "okasha-portfolio",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    // /about -> about.html, /projects/head-tail -> projects/head-tail.html
+    "html_handling": "auto-trailing-slash",
+    // unknown URLs get the prerendered 404 page with a real 404 status
+    "not_found_handling": "404-page"
+  }
+}
