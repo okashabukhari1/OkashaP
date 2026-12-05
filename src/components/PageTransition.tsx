@@ -61,7 +61,7 @@ export default function PageTransition() {
   }, [])
 
   return (
-    <div className="page-curtain" data-phase={phase} aria-hidden="true">
+    <div className="page-curtain" data-phase={phase} aria-hidden="true" data-nosnippet>
       <div className="pt-layer pt-ember" />
       <div className="pt-layer pt-dark">
         <span className="pt-label"><span>{label}</span></span>

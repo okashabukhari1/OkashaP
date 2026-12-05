@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { projects } from '../data/projects'
+import { featured } from '../data/projects'
 import '../styles/footer.css'
 
 const EMAIL = 'okashabukhari295@gmail.com'
 
 const COLUMNS = [
   { title: 'Pages', links: [['Home', '/'], ['About', '/about'], ['Skills', '/skills'], ['Projects', '/projects'], ['Contact', '/contact']] },
-  { title: 'Work', links: projects.slice(0, 5).map(p => [p.title, `/projects/${p.id}`]) },
+  // same projects, same order as the home page's Recent projects
+  { title: 'Work', links: featured.map(f => [f.name, `/projects/${f.id}`]) },
   { title: 'Connect', links: [
     ['GitHub', 'https://github.com/okashabukhari1'],
     ['Instagram', 'https://www.instagram.com/okasha_bukhari1/'],
@@ -183,7 +184,7 @@ export default function TornFooter() {
 
         <div className="tf-grid">
           <div className="tf-tools">
-            <p className="tf-avail"><span className="tf-dot" aria-hidden="true"></span> Available for freelance &amp; junior roles</p>
+            <p className="tf-avail"><span className="tf-dot" aria-hidden="true"></span> I reply within 24 hours</p>
             <p className="tf-time"><i className="bi bi-clock" aria-hidden="true"></i> Karachi <Clock /></p>
 
             <button type="button" className="tf-copy" onClick={copy} aria-live="polite">

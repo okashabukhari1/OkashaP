@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { usePage } from '../lib/usePage'
+import { asset, featured, hasUrl, pad2 } from '../data/projects'
 import '../styles/pages/index.css'
 
 /* Generated from the static index.html (main content), then hand-adjusted. */
@@ -62,7 +63,7 @@ export default function HomePage() {
                       <div className="quote-name">Okasha Bukhari</div>
                       <div className="quote-role">Full Stack · Aptech</div>
                     </div>
-                    <div className="quote-avatar"><img src="/Okasha.webp" alt="" loading="lazy" /></div>
+                    <div className="quote-avatar" aria-hidden="true">OB</div>
                   </figcaption>
                 </figure>
               </div>
@@ -114,8 +115,9 @@ export default function HomePage() {
                   <span className="stat-lbl">Technologies learned</span>
                 </div>
                 <div className="stat reveal rd2">
-                  <span className="stat-num">2025</span>
-                  <span className="stat-lbl">Started at Aptech</span>
+                  <span className="stat-num" aria-hidden="true">2025</span>
+                  <span className="stat-lbl" aria-hidden="true">Joined Aptech</span>
+                  <span className="sr-only">Joined Aptech in 2025</span>
                 </div>
                 <div className="stat reveal rd3">
                   <span className="stat-num" data-count="100" data-suffix="%">100%</span>
@@ -194,76 +196,41 @@ export default function HomePage() {
                   <span className="eyebrow reveal">/ Selected work</span>
                   <h2 className="h-display reveal rd1">Recent <span className="serif">projects</span></h2>
                 </div>
-                <p className="reveal rd2">Hover a row to peek at it. Each one designed, built and deployed by me.</p>
+                <p className="reveal rd2"><span className="hint-hover">Hover a row to peek at it. </span><span className="hint-touch">Tap a project for the full case study. </span>Each one designed, built and deployed by me.</p>
               </div>
 
               <div className="tilt-list reveal" id="tiltList">
-                <Link to="/projects/ebike-interactive" className="tilt-row">
-                  <span className="tr-idx">01</span>
-                  <img className="tr-thumb" src="/p_images/EBike_image.png" alt="" loading="lazy" />
-                  <span className="tr-label"><span className="tr-cat">3D · Scroll animation</span><span className="tr-name">Interactive E‑Bike</span></span>
-                  <span className="tr-stack">HTML · JS · 3D</span>
-                  <span className="tr-go"><i className="bi bi-arrow-right"></i></span>
-                  <span className="tr-previews" aria-hidden="true">
-                    <span className="tr-card tr-card-a"><span className="tr-tag"><i className="bi bi-bicycle"></i>HTML · JS · 3D</span></span>
-                    <span className="tr-card tr-card-b"><img src="/p_images/EBike_image.png" alt="" loading="lazy" /></span>
-                  </span>
-                </Link>
-                <Link to="/projects/nizaliah-animation" className="tilt-row">
-                  <span className="tr-idx">02</span>
-                  <img className="tr-thumb" src="/p_images/NizaliahPerfumeAnimatonWeb_image.png" alt="" loading="lazy" />
-                  <span className="tr-label"><span className="tr-cat">Creative frontend</span><span className="tr-name">Nizaliah Experience</span></span>
-                  <span className="tr-stack">HTML · CSS · JS</span>
-                  <span className="tr-go"><i className="bi bi-arrow-right"></i></span>
-                  <span className="tr-previews" aria-hidden="true">
-                    <span className="tr-card tr-card-a"><span className="tr-tag"><i className="bi bi-stars"></i>HTML · CSS · JS</span></span>
-                    <span className="tr-card tr-card-b"><img src="/p_images/NizaliahPerfumeAnimatonWeb_image.png" alt="" loading="lazy" /></span>
-                  </span>
-                </Link>
-                <Link to="/projects/furevercare" className="tilt-row">
-                  <span className="tr-idx">03</span>
-                  <img className="tr-thumb" src="/p_images/FurEver_image.png" alt="" loading="lazy" />
-                  <span className="tr-label"><span className="tr-cat">Pet adoption platform</span><span className="tr-name">FureverCare</span></span>
-                  <span className="tr-stack">React · Tailwind</span>
-                  <span className="tr-go"><i className="bi bi-arrow-right"></i></span>
-                  <span className="tr-previews" aria-hidden="true">
-                    <span className="tr-card tr-card-a"><span className="tr-tag"><i className="bi bi-heart"></i>React · Tailwind</span></span>
-                    <span className="tr-card tr-card-b"><img src="/p_images/FurEver_image.png" alt="" loading="lazy" /></span>
-                  </span>
-                </Link>
-                <Link to="/projects/travel-smart" className="tilt-row">
-                  <span className="tr-idx">04</span>
-                  <img className="tr-thumb" src="/p_images/TravelSmart_image.png" alt="" loading="lazy" />
-                  <span className="tr-label"><span className="tr-cat">Travel discovery</span><span className="tr-name">Travel Smart</span></span>
-                  <span className="tr-stack">React · Tailwind</span>
-                  <span className="tr-go"><i className="bi bi-arrow-right"></i></span>
-                  <span className="tr-previews" aria-hidden="true">
-                    <span className="tr-card tr-card-a"><span className="tr-tag"><i className="bi bi-airplane"></i>React · Tailwind</span></span>
-                    <span className="tr-card tr-card-b"><img src="/p_images/TravelSmart_image.png" alt="" loading="lazy" /></span>
-                  </span>
-                </Link>
-                <Link to="/projects/madrasa-darul-falah" className="tilt-row">
-                  <span className="tr-idx">05</span>
-                  <img className="tr-thumb" src="/p_images/MadrasaDarUlFalah_image.png" alt="" loading="lazy" />
-                  <span className="tr-label"><span className="tr-cat">Full-stack website</span><span className="tr-name">Madrasa Dar‑ul‑Falah</span></span>
-                  <span className="tr-stack">Laravel · MySQL</span>
-                  <span className="tr-go"><i className="bi bi-arrow-right"></i></span>
-                  <span className="tr-previews" aria-hidden="true">
-                    <span className="tr-card tr-card-a"><span className="tr-tag"><i className="bi bi-book"></i>Laravel · MySQL</span></span>
-                    <span className="tr-card tr-card-b"><img src="/p_images/MadrasaDarUlFalah_image.png" alt="" loading="lazy" /></span>
-                  </span>
-                </Link>
-                <Link to="/projects/picnic-games" className="tilt-row">
-                  <span className="tr-idx">06</span>
-                  <img className="tr-thumb" src="/p_images/PicnicGames_Image.png" alt="" loading="lazy" />
-                  <span className="tr-label"><span className="tr-cat">Party games platform</span><span className="tr-name">Picnic Games</span></span>
-                  <span className="tr-stack">HTML · CSS · JS</span>
-                  <span className="tr-go"><i className="bi bi-arrow-right"></i></span>
-                  <span className="tr-previews" aria-hidden="true">
-                    <span className="tr-card tr-card-a"><span className="tr-tag"><i className="bi bi-controller"></i>HTML · CSS · JS</span></span>
-                    <span className="tr-card tr-card-b"><img src="/p_images/PicnicGames_Image.png" alt="" loading="lazy" /></span>
-                  </span>
-                </Link>
+                {featured.map((f, i) => {
+                  const p = f.project
+                  return (
+                    <article className="tilt-row" key={f.id}>
+                      <span className="tr-idx" aria-hidden="true">{pad2(i + 1)}</span>
+                      {/* one image per project: the hover card on desktop, a thumbnail on phones and touch screens */}
+                      <span className="tr-previews">
+                        <span className="tr-card tr-card-a" aria-hidden="true"><span className="tr-tag"><i className={'bi ' + f.icon}></i>{f.stack}</span></span>
+                        <span className="tr-card tr-card-b"><img src={asset(p.image)} alt={`${p.title} — project preview`} loading="lazy" width="400" height="280" /></span>
+                      </span>
+                      <span className="tr-label">
+                        <Link to={`/projects/${p.id}`} className="tr-name tr-link">{f.name}</Link>
+                        <span className="tr-desc">{p.shortDescription}</span>
+                        <span className="tr-links">
+                          {hasUrl(p.liveUrl) && (
+                            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="tr-ext" aria-label={`${p.title} live demo (opens in a new tab)`}>
+                              <i className="bi bi-globe2" aria-hidden="true"></i> Live demo
+                            </a>
+                          )}
+                          {hasUrl(p.githubUrl) && (
+                            <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="tr-ext" aria-label={`${p.title} on GitHub (opens in a new tab)`}>
+                              <i className="bi bi-github" aria-hidden="true"></i> GitHub
+                            </a>
+                          )}
+                        </span>
+                      </span>
+                      <span className="tr-stack" aria-hidden="true">{f.stack}</span>
+                      <span className="tr-go" aria-hidden="true"><i className="bi bi-arrow-right"></i></span>
+                    </article>
+                  )
+                })}
               </div>
 
               <Link to="/projects" className="work-all reveal">See all projects <i className="bi bi-arrow-right"></i></Link>
@@ -330,7 +297,7 @@ export default function HomePage() {
             <div className="container">
               <div className="journey-grid">
                 <div className="j-photo reveal">
-                  <img src="/Okasha.webp" alt="Portrait of Okasha Bukhari" loading="lazy" width="986" height="1123" />
+                  <span className="j-mark" aria-hidden="true">&lt;/&gt;</span>
                   <div className="j-photo-cap">
                     <p>Clean code solves problems — curiosity keeps me building.</p>
                     <a href="https://github.com/okashabukhari1" target="_blank" rel="noopener noreferrer">See my GitHub <i className="bi bi-github"></i></a>
