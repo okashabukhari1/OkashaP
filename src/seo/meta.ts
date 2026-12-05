@@ -2,7 +2,7 @@
    structured data. Used in the browser (SeoManager) and by the build-time prerender. */
 import { asset, projects, type Project } from '../data/projects'
 
-export const SITE = 'https://okashabukhari1.github.io'
+export const SITE = 'https://okashap.okashabukhari295.workers.dev'
 export const NAME = 'Okasha Bukhari'
 const DEFAULT_IMAGE = `${SITE}/Okasha.jpeg`
 const PERSON_ID = `${SITE}/#person`
