@@ -10,6 +10,7 @@
 import * as React from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/liquid-navbar.css'
+import { lowPower, isScrolling } from '../lib/perf'
 
 export type NimbusFx = 'plane' | 'drop' | 'spin' | 'glow' | 'wave' | 'pop' | 'none'
 
@@ -121,6 +122,7 @@ function makeState() {
     h: 0,
     visible: true,
     reduce: false,
+    ambient: true,
     raf: 0,
     last: 0,
     time: 0,
@@ -208,7 +210,7 @@ export function LiquidNavbar({ items, active, onChange, tone = 'light', compact,
       g.uniform4fv(u.uRip, rips)
       g.uniform3f(u.uMouse, s.mouse.x, s.mouse.y, s.mouse.s)
       g.uniform1f(u.uDark, darkRef.current)
-      g.uniform1f(u.uAmb, s.reduce ? 0 : 1)
+      g.uniform1f(u.uAmb, s.ambient ? 1 : 0)
       g.clearColor(0, 0, 0, 0)
       g.clear(g.COLOR_BUFFER_BIT)
       g.drawArrays(g.TRIANGLES, 0, 3)
@@ -295,13 +297,16 @@ export function LiquidNavbar({ items, active, onChange, tone = 'light', compact,
     if (s.raf) return
     s.last = performance.now()
     const tick = (now: number) => {
+      const busy = s.moving || s.rips.length || s.sats.length || s.mouse.s > 0.01 || s.mouse.on
+      // idle ambient water: ~30fps, and paused while the page scrolls (the glass is busy then)
+      if (!busy && (now - s.last < 32 || isScrolling())) { s.raf = requestAnimationFrame(tick); return }
       const dt = Math.min((now - s.last) / 1000, 1 / 30)
       s.last = now
       step(dt, now)
       draw()
-      const busy = s.moving || s.rips.length || s.sats.length || s.mouse.s > 0.01
-      // ambient water keeps moving while visible; reduced-motion only animates on change
-      if (s.visible && (!s.reduce || busy)) s.raf = requestAnimationFrame(tick)
+      // ambient water keeps moving while visible; reduced-motion / low-power only animate on change
+      const active = s.moving || s.rips.length || s.sats.length || s.mouse.s > 0.01 || s.mouse.on
+      if (s.visible && (s.ambient || active)) s.raf = requestAnimationFrame(tick)
       else s.raf = 0
     }
     s.raf = requestAnimationFrame(tick)
@@ -346,9 +351,12 @@ export function LiquidNavbar({ items, active, onChange, tone = 'light', compact,
   }, [current, loop])
 
   React.useEffect(() => {
-    setRefract(supportsRefraction())
+    const lite = lowPower()
+    // the SVG refraction is redrawn on the CPU every scroll frame: too heavy for slow machines
+    setRefract(!lite && supportsRefraction())
     const s = st.current
     s.reduce = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    s.ambient = !s.reduce && !lite
     const cv = canvasRef.current
     s.glc = cv ? initGL(cv) : null
     if (!s.glc) setGl('off')

@@ -179,3 +179,15 @@
   .site-loader, .page-curtain, .scroll-progress { display: none; }
   .site-header { animation: none; }
 }
+
+/* ══ LITE MODE — slower machines (html.lite, set in main.tsx) ══════════
+   Same look, cheaper to draw: no full-screen blend layers, no endless
+   decorative motion, smaller blur radii on the glass that scrolls. */
+.lite .hero-grain, .lite .sl-panel::after { display: none; }
+.lite .chip-float, .lite .j-mark { animation: none; }
+.lite .pg-projects .pc-grid::before { filter: none; opacity: .7; }
+.lite .pg-projects .pc-card,
+.lite .lg-glass {
+  -webkit-backdrop-filter: blur(8px) saturate(1.4); backdrop-filter: blur(8px) saturate(1.4);
+}
+.lite .reveal { filter: none; }

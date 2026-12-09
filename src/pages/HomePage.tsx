@@ -108,7 +108,7 @@ export default function HomePage() {
               <div className="stats">
                 <div className="stat reveal">
                   <span className="stat-num" data-count="7" data-count-source="projects.json" data-suffix="+">7+</span>
-                  <span className="stat-lbl">Projects shipped</span>
+                  <span className="stat-lbl">Projects I Built</span>
                 </div>
                 <div className="stat reveal rd1">
                   <span className="stat-num" data-count="15" data-suffix="+">15+</span>
@@ -305,7 +305,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="j-about reveal rd1">
-                  <h2>More than a developer — your <span className="serif">partner</span> in shipping ideas.</h2>
+                  <h2>More than a developer — your <span className="serif">partner</span> in bringing ideas to life.</h2>
                   <div className="j-about-body">
                     <p>My tech journey started in 2020 with curiosity about computers, grew through graphic design and video,
                       and became software development when I joined <strong>Aptech</strong> in 2025.</p>

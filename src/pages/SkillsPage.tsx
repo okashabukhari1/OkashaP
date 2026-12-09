@@ -47,7 +47,7 @@ export default function SkillsPage() {
                   <span className="eyebrow reveal">/ Proficiency</span>
                   <h2 className="h-display reveal rd1">How well I <span className="serif">know</span> them</h2>
                 </div>
-                <p className="reveal rd2">An honest self-assessment — percentages grow with every project I ship.</p>
+                <p className="reveal rd2">An honest self-assessment — percentages grow with every project I build.</p>
               </div>
 
               <div className="prof-grid skills-animate">

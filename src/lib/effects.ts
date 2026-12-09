@@ -116,6 +116,7 @@ type Track = {
   root: HTMLElement; svg: SVGSVGElement; base: SVGPathElement; line: SVGPathElement; measure: SVGPathElement
   head: SVGCircleElement; sel: string; mode: string; nodes: HTMLElement[]; ok: boolean; vert: boolean
   len: number; stops: number[]
+  range?: [number, number]; rangeAt?: number; lastP?: number
 }
 
 function svgEl<K extends keyof SVGElementTagNameMap>(name: K, attrs: Record<string, string | number>) {
@@ -159,6 +160,7 @@ function buildTrack(t: Track) {
   t.len = stops[stops.length - 1]
   t.stops = stops
   t.line.style.strokeDasharray = String(t.len)
+  t.range = undefined; t.lastP = undefined
   updateTrack(t)
 }
 
@@ -183,9 +185,14 @@ function trackRange(t: Track) {
 
 function updateTrack(t: Track) {
   if (!t.ok) return
-  const [start, end] = trackRange(t)
+  // layout reads are costly on every scroll frame: re-measure the range at most once a second
+  const now = performance.now()
+  if (!t.range || now - (t.rangeAt ?? 0) > 1000) { t.range = trackRange(t) as [number, number]; t.rangeAt = now }
+  const [start, end] = t.range
   let p = calm() ? 1 : (window.scrollY - start) / Math.max(1, end - start)
   p = Math.min(1, Math.max(0, p))
+  if (t.lastP !== undefined && Math.abs(p - t.lastP) < 0.0005) return
+  t.lastP = p
   const drawn = t.len * p
   t.line.style.strokeDashoffset = String(t.len - drawn)
   const pt = t.line.getPointAtLength(Math.max(0.01, drawn))
@@ -226,7 +233,6 @@ export function initScrollDraw(scope: HTMLElement): Cleanup {
 
   let ticking = false
   const onScroll = () => {
-    tracks.forEach(updateTrack)
     if (ticking) return
     ticking = true
     requestAnimationFrame(() => { tracks.forEach(updateTrack); ticking = false })

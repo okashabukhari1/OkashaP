@@ -20,11 +20,11 @@ export default function ProjectsPage() {
                 <span className="sr-only">Projects by Okasha Bukhari — Full Stack Developer</span>
               </h1>
               <div className="ph-bottom">
-                <p className="ph-sub">A growing collection of websites, applications and <em>interactive experiences</em> — designed, built and shipped by me.</p>
+                <p className="ph-sub">A growing collection of websites, applications and <em>interactive experiences</em> — designed and built by me.</p>
                 <div className="ph-card">
                   <div className="ph-card-label">Portfolio at a glance <span className="pulse"></span></div>
                   <div className="ph-stats">
-                    <div className="ph-stat"><b data-count="7" data-count-source="projects.json">7</b><span>Live &amp; completed</span></div>
+                    <div className="ph-stat"><b data-count="7" data-count-source="projects.json">7</b><span>Live</span></div>
                     <div className="ph-stat"><b>{projects.length}</b><span>Total projects</span></div>
                   </div>
                 </div>

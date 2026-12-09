@@ -12,6 +12,7 @@ import '@fontsource/inter-tight/latin-500.css'
 import '@fontsource/inter-tight/latin-600.css'
 import '@fontsource/inter-tight/latin-700.css'
 import './styles/index.css'
+import { lowPower } from './lib/perf'
 
 /* Clickjacking guard: GitHub Pages can't send X-Frame-Options / frame-ancestors,
    so refuse to show the site inside someone else's frame. */
@@ -19,6 +20,9 @@ if (window.top !== window.self) {
   document.documentElement.style.display = 'none'
   try { window.top!.location.href = window.self.location.href } catch { /* cross-origin top: stay hidden */ }
 }
+
+// slower machines get a lighter set of effects (see .lite in motion.css)
+if (lowPower()) document.documentElement.classList.add('lite')
 
 const root = document.getElementById('root')!
 const app = (
